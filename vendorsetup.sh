@@ -63,6 +63,7 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
     export FOX_ENABLE_APP_MANAGER=1
     export FOX_DELETE_AROMAFM=1
     export FOX_DELETE_INITD_ADDON=1
+    export OF_ENABLE_FRP_ADDON=1
 
     # prevent automated reboot when flashing Orangefox.zip
     export FOX_INSTALLER_DISABLE_AUTOREBOOT=1
@@ -79,6 +80,7 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
     export FOX_ENABLE_SUKISU_SUPPORT=1
     
     # to fix CANNOT LINK EXECUTIVES & Keystore2 related issues in "Android 16" (ONLY!)
+    # This flag is only supported by fox_14.1 branch
     export FOX_ADD_API_V36_PREBUILTS=2
 
 else

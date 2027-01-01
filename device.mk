@@ -147,9 +147,5 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     system/timezone/output_data/iana/tzdata:$(TARGET_COPY_OUT_RECOVERY)/root/system/usr/share/zoneinfo/tzdata
 
-
-# honestly! fuck this vintf 9.0 issue!!!
-# trying to get rid of from the manifest version 9.0  issue - stop this file from being generated
- PRODUCT_REMOVE_PACKAGES += android.hardware.health-service.example
 # 
 

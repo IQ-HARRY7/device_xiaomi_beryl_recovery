@@ -74,7 +74,7 @@ TARGET_KERNEL_HEADER_ARCH     := arm64
 BOARD_KERNEL_IMAGE_NAME       := kernel
 BOARD_VENDOR_CMDLINE          := "bootopt=64S3,32N2,64N2 bootconfig"
 
-# Header v4
+# Header v4 - These values are device specific.
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_MKBOOTIMG_ARGS += --pagesize $(BOARD_PAGE_SIZE)
 BOARD_MKBOOTIMG_ARGS += --vendor_cmdline $(BOARD_VENDOR_CMDLINE)
@@ -85,9 +85,9 @@ BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_TAGS_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --dtb $(TARGET_PREBUILT_DTB)
 
-# SELinux Permissive (Debugging Only)
-BOARD_BOOTCONFIG                               += androidboot.selinux=permissive
-BOARD_RECOVERY_SELINUX_PERMISSIVE              := true
+# SELinux Permissive (Debugging Only) - Alredy set by init.recovery.mt6855.rc
+# BOARD_BOOTCONFIG                               += androidboot.selinux=permissive
+# BOARD_RECOVERY_SELINUX_PERMISSIVE              := true
 
 # Ramdisk use lz4
 BOARD_RAMDISK_USE_LZ4 := true
@@ -143,7 +143,6 @@ TARGET_BOARD_INFO_FILE := $(DEVICE_PATH)/board-info.txt
 
 # Recovery
 BOARD_HAS_LARGE_FILESYSTEM := true
-TARGET_RECOVERY_PIXEL_FORMAT := BGRA_8888
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 BOARD_USES_VENDOR_DLKMIMAGE := true
@@ -238,19 +237,9 @@ TW_NO_HAPTICS := false
 OF_FLASHLIGHT_ENABLE := 1
 OF_FL_PATH1 := /tmp/flashlight
 
-# PitchBlack Recovery Project (PBRP) Configuration
-PB_DEVICE_RATIO := "20:9"
-PB_TORCH_PATH := "/sys/class/leds/flashlight"
-PB_TORCH_MAX_BRIGHTNESS := 1
-PB_DISABLE_DEFAULT_DM_VERITY := true
-PB_DISABLE_DEFAULT_TREBLE_COMP := true
-MAINTAINER := "🔥IQ_HARRY_07🔥"
-TW_DEVICE_VERSION := beryl | 🔥IQ_HARRY_07🔥
-
+# TWRP
 TW_USE_SERIALNO_PROPERTY_FOR_DEVICE_ID := true
-
 TW_LOAD_VENDOR_MODULES := "fts_touch_i2c.ko lct_tp.ko xiaomi_tp.ko xiaomi_fp.ko adsp.ko nfc_i2c.ko mtk_battery_manager.ko mt6375-battery.ko auth_battery.ko charger_class.ko mtk_charger_framework.ko regulator-vibrator.ko flashlight.ko lm3644.ko"
-
 TW_LOAD_VENDOR_MODULES_EXCLUDE_GKI := true
 
 # use this flag else you will get BlueFox

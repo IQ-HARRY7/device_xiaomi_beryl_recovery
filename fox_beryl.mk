@@ -22,7 +22,7 @@
 # e.g. if the aspect ratio is 19:9 then use 19*120 (=2280)
 
 # OrangeFox maintainer
-OF_MAINTAINER := 🔥IQ_HARRY_07🔥
+OF_MAINTAINER := IQ_HARRY_07
 
 # Screen settings
 OF_SCREEN_H := 2400
@@ -63,7 +63,7 @@ OF_WIPE_METADATA_AFTER_DATAFORMAT := 1
 # don't spam the console with loop errors
 OF_LOOP_DEVICE_ERRORS_TO_LOG := 1
 
-# lz4 compression
+# lz4/cpio compression
 OF_USE_LZ4_COMPRESSION := 1 
 
 # Drastic size reduction to fit within 64 MB partition limit on Header v4
@@ -93,10 +93,6 @@ OF_FORCE_PREBUILT_KERNEL := 1
 # Set this to 1 if your device uses aidl (as opposed to hidl) to handle boot control, particularly changing slots
 OF_USE_AIDL_BOOT_CONTROL := 1
 
-# Set this to 1 to remove toggleable option: "Reflash OrangeFox after flashing a ROM"
-# Implemented forced method using /system/bin/pre_rom_flash.sh and .../post_rom_flash.sh
-# OF_NO_REFLASH_CURRENT_ORANGEFOX := 1
-
 # Set this to 1 to disable automatic rebooting after openrecoveryscript finishes
 OF_DISABLE_ORS_AUTO_REBOOT := 1
 
@@ -104,7 +100,9 @@ OF_DISABLE_ORS_AUTO_REBOOT := 1
 OF_FORCE_DATA_FORMAT_F2FS := 1
 
 # Set this to 1 to include an addon for removing factory reset protection (FRP)
-OF_ENABLE_FRP_ADDON := 0
+OF_ENABLE_FRP_ADDON := 1
 
 # Set to 1 to force the casefolding props to true. Useful for devices that shipped with Android 11+/FBEv2, where casefolding is always used
 OF_FORCE_CASEFOLDING := 1
+
+#
